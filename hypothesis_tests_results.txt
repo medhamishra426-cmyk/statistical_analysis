@@ -1,0 +1,55 @@
+HYPOTHESIS TESTS
+
+SALES DATA
+
+1. ANOVA: Total_Sales by Product
+   H0: Mean Total_Sales is the same across all products.
+   H1: Mean Total_Sales differs for at least one product.
+   Result: F=2.051, p=0.0934
+   Decision: Fail to reject H0 (p > 0.05).
+
+2. ANOVA: Total_Sales by Region
+   H0: Mean Total_Sales is the same across all regions.
+   H1: Mean Total_Sales differs for at least one region.
+   Result: F=2.164, p=0.0972
+   Decision: Fail to reject H0 (p > 0.05).
+
+3. Welch t-test: Laptop vs Phone Total_Sales
+   H0: Mean Total_Sales for Laptop equals mean for Phone.
+   H1: Mean Total_Sales for Laptop differs from mean for Phone.
+   Result: t=0.565, p=0.5751
+   Decision: Fail to reject H0 (p > 0.05).
+
+4. Linear regression: Total_Sales on Quantity
+   H0: Slope equals 0 (Quantity does not predict Total_Sales).
+   H1: Slope is not 0.
+   Result: slope=26629.54, R²=0.473, p<0.0001
+   Decision: Reject H0 (p < 0.05).
+
+CHURN DATA
+
+5. Welch t-test and Mann-Whitney: Tenure, churned vs stayed
+   H0: Mean Tenure is the same for churned and non-churned customers.
+   H1: Mean Tenure differs between the two groups.
+   Result: Welch p<0.0001, Mann-Whitney p<0.0001
+   Decision: Reject H0 (p < 0.05).
+
+6. Welch t-test and Mann-Whitney: MonthlyCharges, churned vs stayed
+   H0: Mean MonthlyCharges is the same for churned and non-churned customers.
+   H1: Mean MonthlyCharges differs between the two groups.
+   Result: Welch p=0.0101, Mann-Whitney p=0.0183
+   Decision: Reject H0 at 0.05. Borderline under Bonferroni (0.017) on Mann-Whitney.
+
+7. Welch t-test and Mann-Whitney: TotalCharges, churned vs stayed
+   H0: Mean TotalCharges is the same for churned and non-churned customers.
+   H1: Mean TotalCharges differs between the two groups.
+   Result: Welch p=0.9250, Mann-Whitney p=0.9183
+   Decision: Fail to reject H0 (p > 0.05). Treat as unverified (see Limitations).
+
+8. Chi-square test of independence: Contract vs Churn
+   H0: Contract type and churn are independent.
+   H1: Contract type and churn are associated.
+   Result: chi2=27.72, dof=2, p<0.0001
+   Decision: Reject H0 (p < 0.05).
+
+Significance level: 0.05. Bonferroni-adjusted level for the three churn comparisons: 0.017.
